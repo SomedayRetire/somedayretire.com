@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Someday · when could you stop work?</title>
-<meta name="description" content="Someday turns three numbers into a date: when you could stop work, and what you'd live on each week. An estimate, not advice. For iPhone, in Australia.">
+<title>Someday · when could you retire?</title>
+<meta name="description" content="Someday turns your age, super and salary into a date: when you could retire, and what you'd live on each week. An estimate, not advice. For iPhone, in Australia.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2E33'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F2B279' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23F2B279'/%3E%3C/svg%3E">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still/.test(location.search))document.documentElement.classList.add('intro')</script>
 <style>
 :root{--background:#F7F2EA;--textPrimary:#0B2E33;--textSecondary:#4A6368;--heroCard:#0B2E33;--heroBorder:#0B2E33;--heroText:#FFFFFF;--heroSecondary:#CFE6E1;--accent:#F2B279;--sliderTrack:#1D4A50;--accentText:#9A4F17;--accentStrong:#C9772F;--surfaceCard:#FFFDF9;--hairline:#E8DFD1;--pathDots:#C3D3D0;--tabSelectedFill:#EFE6D8;--onAccent:#0B2E33;--buttonFill:#0B2E33;--onButton:#FFFFFF;--page:#EFE6D8}
 @media (prefers-color-scheme: dark){:root{--background:#061A1E;--textPrimary:#F7F2EA;--textSecondary:#8FB0AE;--heroCard:#0F3439;--heroBorder:#1D4A50;--heroText:#FFFFFF;--heroSecondary:#CFE6E1;--accent:#F2B279;--sliderTrack:#1D4A50;--accentText:#F2B279;--accentStrong:#F2B279;--surfaceCard:#0B272C;--hairline:#1D4A50;--pathDots:#2E5257;--tabSelectedFill:#1D4A50;--onAccent:#0B2E33;--buttonFill:#F2B279;--onButton:#0B2E33;--page:#03110F}}
@@ -162,15 +163,37 @@ body.live{background:var(--background)}
 .live .A.d h1{font-size:min(250px,19.5vw)}
 .live .A.m h1{font-size:min(200px,26.5vw)}
 .live .A .a-lead i{visibility:hidden}
+/* The question. The dotted path sets off from the end of it. */
+.live .A .a-lead{font-size:48px;line-height:52px;margin-bottom:30px}
+.live .A.m .a-lead{font-size:28px;line-height:32px;margin-bottom:22px}
+/* On narrower desktop windows the copy beside the year drops a little, to stay clear of the "y" in "Someday." */
+.live .A.d .a-side{bottom:clamp(0px,calc((100vw - 1040px)*.1),22px)}
+/* The story under the top: control, dream, lift. Their headings are set large. */
+.live .A.d .a-look h2,.live .A.d .a-how h2,.live .A.d .a-more h2{font-size:68px;line-height:.98;margin-bottom:22px;max-width:11em}
+.live .A.m .a-look h2,.live .A.m .a-how h2,.live .A.m .a-more h2{font-size:40px;line-height:42px}
+/* The answer. "Someday." holds for a beat, then rolls over into the date, like the wheels of an odometer:
+   each letter rolls up and away while the date's letters roll in from below, in a wave from left to right,
+   the year's digits spin in and settle, and the ring arrives where the full stop was and pings.
+   Without script, or with Reduce Motion, the heading is simply the date. */
+@property --f{syntax:'<percentage>';inherits:true;initial-value:0%}
+.live .A h1{--f:0%;transition:--f .28s ease}
+.live .A h1.run{--f:22%}
+.live .A h1.run.settle{--f:0%}
+.live .A h1 .l1{position:relative;white-space:nowrap}
+.live .A h1 .w{display:inline-block;position:relative}
+.live .A h1 .from{width:0;visibility:hidden;font-size:min(1em,calc((100vw - 2*var(--pad) - 18px)/var(--fromW,4.4)))}
+.live .A h1 .w b{position:absolute;top:0;font-weight:inherit;white-space:pre;will-change:transform}
+.intro .A h1 .from,.live .A h1.hold .from,.live .A h1.run .from{visibility:visible}
+.intro .A h1 .to,.intro .A h1 .yr,.intro .A h1 .ring,.live .A h1.hold .to,.live .A h1.hold .yr,.live .A h1.hold .ring{visibility:hidden}
+.live .A h1.run .w .t{visibility:hidden}
+/* While it rolls, line one is a window: letters fade out towards its top and bottom edges. The padding leaves room for descenders. */
+.live .A h1.run .l1{--m:linear-gradient(to bottom,transparent 0,#000 var(--f),#000 calc(100% - var(--f)),transparent 100%);padding:.16em 0 .24em;margin:-.16em 0 -.24em;-webkit-mask-image:var(--m);mask-image:var(--m)}
 .live .yr{font-variant-numeric:tabular-nums}
 .live .yr i{display:inline-block;font-style:normal;position:relative}
-/* Each rolling digit is a strip of numerals sliding behind a window the size of the final digit, like an odometer. */
-/* While it rolls, numerals fade out towards the top and bottom of the window; the fade eases away as the roll settles. */
-.live .yr.rolling i.dg{--m:linear-gradient(to bottom,transparent 0,#000 var(--f,24%),#000 calc(100% - var(--f,24%)),transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+/* Each rolling digit is a strip of numerals sliding behind a window the size of the final digit. */
+.live .yr i.dg{--m:linear-gradient(to bottom,transparent 0,#000 var(--f),#000 calc(100% - var(--f)),transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
 .live .yr i.dg u{text-decoration:none;visibility:hidden}
-.live .yr.done i.dg u{visibility:visible}
 .live .yr i.dg b{position:absolute;left:0;top:0;width:100%;text-align:center;font-weight:inherit;will-change:transform}
-.live .yr.done i.dg b{display:none}
 .live .yr i.dg b span{display:block}
 .live .A h1 .ping,.live .A .a-hero:hover h1 .ping{animation:none}
 .live .A h1 .ring.go .ping,.trail .dest.go .ping{animation:sd-ping 1500ms cubic-bezier(.22,.61,.36,1) both}
@@ -214,11 +237,11 @@ body.live{background:var(--background)}
 <div class="site light A d">
 <header class="bar"><a class="lock" href="/"><svg viewBox="4 4 96 90" aria-hidden="true"><path d="M16 80 C 46 80, 32 46, 58 46 S 70 22, 84 22" fill="none" stroke="var(--mkP)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 9.5"/><circle cx="84" cy="22" r="13" fill="none" stroke="var(--mkD)" stroke-width="3.5"/><circle cx="84" cy="22" r="6.5" fill="var(--mkD)"/><circle cx="16" cy="80" r="7" fill="var(--mkT)"/></svg><span>Someday</span></a></header>
 <section class="a-hero">
-<p class="a-lead" aria-hidden="true"><span>Someday could be</span><i></i></p>
+<p class="a-lead"><span>When will you retire?</span><i></i></p>
 <div class="a-stage">
-<h1 aria-label="Someday could be April 2047"><span>April</span><span><span class="yr"><i>2</i><i>0</i><i>4</i><i>7</i></span><svg class="ring pings" viewBox="0 0 32 32" aria-hidden="true"><circle class="ping" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle class="ping p2" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="3.5"/><circle class="core" cx="16" cy="16" r="6.5" fill="var(--mkD)"/></svg></span></h1>
+<h1 aria-label="Someday could be April 2047"><span class="l1"><span class="w from" aria-hidden="true"><span class="t">Someday.</span></span><span class="w to"><span class="t">April</span></span></span><span class="l2"><span class="yr"><i>2</i><i>0</i><i>4</i><i>7</i></span><svg class="ring pings" viewBox="0 0 32 32" aria-hidden="true"><circle class="ping" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle class="ping p2" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="3.5"/><circle class="core" cx="16" cy="16" r="6.5" fill="var(--mkD)"/></svg></span></h1>
 <div class="a-side">
-<p class="big">Someday turns three numbers into a date like this one, and shows what you'd live on each week.</p>
+<p class="big">Most of us are guessing. Three numbers turn the guess into a date.</p>
 <a class="btn" href="mailto:someday@somedayretire.com?subject=Someday%20beta">Ask to join the beta</a>
 </div>
 </div>
@@ -227,8 +250,8 @@ body.live{background:var(--background)}
 </section>
 <section class="a-look">
 <div class="a-look-copy">
-<h2>And what you'd live on each week.</h2>
-<p class="big">For the example above, $1,140 a week in today's dollars. Change the weekly amount and the date moves with it.</p>
+<h2>A date you can move.</h2>
+<p class="big">The example lives on $1,140 a week, in today's dollars. Change the weekly amount and the date moves with it: a little less brings it closer, a little more pushes it out.</p>
 </div>
 <div class="ph cut light" style="--z:.86;--h:600px" role="img" aria-label="The app's Home screen for the example: you could retire in April 2047, age 60, $1,140 a week"><div class="scr"><div class="navt">Someday</div><div class="lbl">You could retire in</div>
 <div class="date"><span>April</span><span>2047</span></div>
@@ -242,28 +265,28 @@ body.live{background:var(--background)}
 <svg viewBox="0 0 342 132" width="100%" aria-hidden="true" style="display:block"><path d="M16 118 C 140 118, 110 60, 200 60 C 290 60, 262 20, 318 20" fill="none" stroke="var(--pathDots)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 12"/><circle cx="318" cy="20" r="15" fill="none" stroke="var(--accentStrong)" stroke-width="2.5"/><circle cx="318" cy="20" r="7" fill="var(--accentStrong)"/><circle cx="16" cy="118" r="8" fill="var(--textPrimary)"/></svg></div></div></div>
 </section>
 <section class="a-how">
-<h2>How it works</h2>
+<h2>Retirement isn't an age. It's a date.</h2>
+<p class="big">And a date is something you can picture. Answer a few questions about the life you'd like, and see what it does to your weekly amount and your date.</p>
 <ol class="steps">
-<li><h3>Three numbers</h3><p>Your age, your super balance and your salary. That's enough to start.</p></li>
-<li><h3>Your date</h3><p>The month you could stop work, with what you'd live on each week, in today's dollars.</p></li>
-<li><h3>What moves it</h3><p>Sharpen it with your own details, then see what could move it.</p></li>
+<li><h3>Home</h3><p>Where you'd live, and what it costs to keep.</p></li>
+<li><h3>Travel</h3><p>The trips you'd take, big and small.</p></li>
+<li><h3>Family</h3><p>The help you'd like to give, and the one-offs along the way.</p></li>
 </ol>
 </section>
 <section class="a-more">
-<h2>Then make it yours.</h2>
-<p class="big">Three numbers are enough for a date. From there, see what could move it earlier or later, and what each would change along the way.</p>
+<h2>It could be sooner than you think.</h2>
+<p class="big">Some things could bring the date closer, and some would push it out. See what each would do, and what it would change along the way.</p>
 <ol class="jr">
-<li><h3>Plan it with your partner</h3><p>One date for the two of you, from your partner's age, super and salary, and an amount to live on together.</p></li>
-<li><h3>Picture your retirement</h3><p>A few questions about the life you'd like: home, day to day, travel, family and one-offs. See how they change your weekly amount and your date.</p></li>
 <li><h3>Salary sacrifice</h3><p>Some pre-tax pay into super, and what it does to your date and your take-home pay.</p></li>
 <li><h3>Go part-time</h3><p>Fewer days a week for your last working years, and where that leaves your date.</p></li>
+<li><h3>Plan it with your partner</h3><p>One date for the two of you, from your partner's age, super and salary, and an amount to live on together.</p></li>
 </ol>
 <p class="cap">There's more to try, like stopping at a different age or taking time off. Someday shows what each could do. It doesn't tell you what to do.</p>
 </section>
 <div class="a-gap"></div>
 <section class="a-close">
 <h2>When could yours be?</h2>
-<p class="big">It starts with three numbers.</p>
+<p class="big">It starts with three numbers: your age, your super and your salary.</p>
 <div class="a-arrive"><a class="btn" href="mailto:someday@somedayretire.com?subject=Someday%20beta">Ask to join the beta</a><svg class="ring pings dest" viewBox="0 0 32 32" aria-hidden="true"><circle class="ping" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle class="ping p2" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="3.5"/><circle class="core" cx="16" cy="16" r="6.5" fill="var(--mkD)"/></svg></div>
 <p class="cap">The button opens an email to us. There's no form on this page.</p>
 </section>
@@ -278,34 +301,59 @@ body.live{background:var(--background)}
   const site = document.querySelector('.site');
   const svg = site.querySelector('.trail');
   const $ = (s) => site.querySelector(s);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still/.test(location.search);
   const NS = 'http://www.w3.org/2000/svg';
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const mix = (a, b, f) => a + (b - a) * f;
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 
-  // 1 · The year rolls up to the date like an odometer, and the ring sends out two soft rings as it settles.
-  const yr = $('.yr'), FINAL = +yr.textContent, START = FINAL - 9, heroRing = $('h1 .ring');
-  const strip = (cell) => { const fin = cell.textContent; cell.className = 'dg'; cell.innerHTML = '<u>' + fin + '</u><b>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => '<span>' + n + '</span>').join('') + '</b>'; return cell.lastChild; };
-  const ones = strip(yr.children[3]), tens = strip(yr.children[2]);
-  const place = (v) => { const o = v % 10, t = Math.floor(v / 10) % 10 + Math.max(0, o - 9); ones.style.transform = 'translateY(' + (-o / 11 * 100) + '%)'; tens.style.transform = 'translateY(' + (-t / 11 * 100) + '%)'; };
+  // 1 · "Someday." holds for a beat, then rolls over into the date, and the ring sends out two soft rings as it settles.
+  //     Letter by letter, in a wave from left to right, with the year's digits spinning in.
+  const h1 = $('h1'), from = $('h1 .from'), to = $('h1 .to'), yr = $('.yr'), heroRing = $('h1 .ring');
+  const DIGITS = [...yr.textContent], HOLD = 1100;
   const ping = (r) => { r.classList.remove('go'); void r.getBoundingClientRect(); r.classList.add('go'); };
-  let raf = 0;
-  const runDate = () => {
-    cancelAnimationFrame(raf);
-    if (reduce) { yr.classList.add('done'); return; }
-    yr.classList.remove('done'); yr.classList.add('rolling'); yr.style.setProperty('--f', '24%'); place(START);
-    const T = 1700, t0 = performance.now() + 400; let pinged = false;
-    const tick = (now) => {
-      const p = clamp((now - t0) / T), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      place(START + e * (FINAL - START));
-      const q = clamp((p - 0.6) / 0.4); yr.style.setProperty('--f', (24 * (1 - q * q * (3 - 2 * q))).toFixed(2) + '%');
-      if (p > 0.86 && !pinged) { pinged = true; ping(heroRing); }
-      if (p < 1) raf = requestAnimationFrame(tick); else { yr.classList.remove('rolling'); yr.classList.add('done'); }
-    };
-    raf = requestAnimationFrame(tick);
+  let anims = [], timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const state = (s) => { h1.classList.remove('hold', 'run', 'settle'); if (s) h1.classList.add(s); document.documentElement.classList.remove('intro'); };
+  const clear = () => {
+    anims.forEach((a) => a.cancel()); anims = []; timers.forEach(clearTimeout); timers = [];
+    h1.querySelectorAll('.w b').forEach((b) => b.remove());
+    [...yr.children].forEach((c, i) => { c.className = ''; c.textContent = DIGITS[i]; });
   };
-  if (reduce) yr.classList.add('done'); else { yr.classList.add('rolling'); place(START); }
+  // One element per letter, placed exactly where that letter sits in the real word, so the spacing between letters is the
+  // real word's and nothing shifts when the real word takes over at the end.
+  const letters = (w) => {
+    const tn = w.firstChild.firstChild, fs = parseFloat(getComputedStyle(w).fontSize), x0 = w.getBoundingClientRect().left, r = document.createRange();
+    return [...tn.data].map((ch, i) => {
+      r.setStart(tn, i); r.setEnd(tn, i + 1);
+      const b = document.createElement('b'); b.textContent = ch; b._x = r.getBoundingClientRect().left - x0; b.style.left = (b._x / fs).toFixed(4) + 'em';
+      return w.appendChild(b);
+    });
+  };
+  const roll = () => {
+    state('run');
+    const EASE = 'cubic-bezier(.62,0,.24,1)';
+    const out = letters(from), inn = letters(to), span = Math.max(1, from.firstChild.getBoundingClientRect().width);
+    const far = 1.3 * parseFloat(getComputedStyle(h1).fontSize), sweep = 380, dur = 640;
+    const go = (e, frames, o) => anims.push(e.animate(frames, Object.assign({ fill: 'both' }, o)));
+    out.forEach((b) => go(b, [{ transform: 'translateY(0)' }, { transform: 'translateY(' + -far + 'px)' }], { duration: dur, delay: b._x / span * sweep, easing: EASE }));
+    inn.forEach((b) => go(b, [{ transform: 'translateY(' + far + 'px)' }, { transform: 'translateY(0)' }], { duration: dur, delay: b._x / span * sweep + 70, easing: EASE }));
+    // The year: each digit's strip starts on a blank and rolls up to its numeral; the later digits pass a few numerals on the way.
+    let end = 0;
+    [...yr.children].forEach((c, i) => {
+      const d = +DIGITS[i], n = [0, 0, 2, 4][i], seq = ['&nbsp;'];
+      for (let k = n; k >= 0; k--) seq.push((d - k + 10) % 10);
+      c.className = 'dg'; c.innerHTML = '<u>' + d + '</u><b>' + seq.map((x) => '<span>' + x + '</span>').join('') + '</b>';
+      const delay = 220 + i * 90, duration = 620 + n * 130;
+      go(c.lastChild, [{ transform: 'translateY(0)' }, { transform: 'translateY(' + (-(seq.length - 1) / seq.length * 100) + '%)' }], { duration, delay, easing: 'cubic-bezier(.3,.1,.15,1)' });
+      end = Math.max(end, delay + duration);
+    });
+    go(heroRing, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, delay: end - 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+    later(end - 240, () => h1.classList.add('settle'));
+    later(end - 80, () => ping(heroRing));
+    later(end + 380, () => { state(''); clear(); });
+  };
+  const intro = () => { clear(); heroRing.classList.remove('go'); if (reduce) { state(''); return; } state('hold'); later(HOLD, roll); };
 
   // 2 · The dot travels the dotted path as you scroll, through the three steps and past each journey, and arrives at the button.
   let table = [], total = 0, pathEl, dot, dest, stopEls = [], stopLen = [], rows = [], arrived = false, gapTop = 0, duskMid = 0;
@@ -437,7 +485,7 @@ body.live{background:var(--background)}
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, { passive: true });
   addEventListener('resize', build);
   build();
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { build(); runDate(); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { build(); intro(); });
 })();
 </script>
 </body>
