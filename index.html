@@ -161,13 +161,15 @@ body.live{background:var(--background)}
  width:auto;min-height:100vh;background:var(--bg)}
 .live .site.m{width:auto}
 .live .A.d h1{font-size:min(250px,19.5vw)}
-.live .A.m h1{font-size:min(200px,26.5vw)}
+/* toW: the width of the month in ems ("October" measures 3.35, plus a little room), so a long month still fits on one line. */
+.live .A.m h1{--toW:3.4;font-size:min(200px,26.5vw,calc((100vw - 2*var(--pad))/var(--toW)))}
 .live .A .a-lead i{visibility:hidden}
 /* The question. The dotted path sets off from the end of it. */
 .live .A .a-lead{font-size:48px;line-height:52px;margin-bottom:30px}
 .live .A.m .a-lead{font-size:28px;line-height:32px;margin-bottom:22px}
 /* On narrower desktop windows the copy beside the year drops a little, to stay clear of the "y" in "Someday." */
-.live .A.d .a-side{bottom:clamp(0px,calc((100vw - 1040px)*.1),22px)}
+/* Narrower on a small desktop window, so the ring by the year stays clear of the button. */
+.live .A.d .a-side{bottom:clamp(0px,calc((100vw - 1040px)*.1),22px);width:clamp(356px,calc(356px + (100vw - 1040px)*.55),400px)}
 /* The story under the top: control, dream, lift. Their headings are set large. */
 .live .A.d .a-look h2,.live .A.d .a-how h2,.live .A.d .a-more h2{font-size:68px;line-height:.98;margin-bottom:22px;max-width:11em}
 .live .A.m .a-look h2,.live .A.m .a-how h2,.live .A.m .a-more h2{font-size:40px;line-height:42px}
@@ -239,27 +241,27 @@ body.live{background:var(--background)}
 <section class="a-hero">
 <p class="a-lead"><span>When will you retire?</span><i></i></p>
 <div class="a-stage">
-<h1 aria-label="Someday could be April 2047"><span class="l1"><span class="w from" aria-hidden="true"><span class="t">Someday.</span></span><span class="w to"><span class="t">April</span></span></span><span class="l2"><span class="yr"><i>2</i><i>0</i><i>4</i><i>7</i></span><svg class="ring pings" viewBox="0 0 32 32" aria-hidden="true"><circle class="ping" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle class="ping p2" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="3.5"/><circle class="core" cx="16" cy="16" r="6.5" fill="var(--mkD)"/></svg></span></h1>
+<h1 aria-label="Someday could be October 2033"><span class="l1"><span class="w from" aria-hidden="true"><span class="t">Someday.</span></span><span class="w to"><span class="t">October</span></span></span><span class="l2"><span class="yr"><i>2</i><i>0</i><i>3</i><i>3</i></span><svg class="ring pings" viewBox="0 0 32 32" aria-hidden="true"><circle class="ping" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle class="ping p2" cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="16" cy="16" r="13" fill="none" stroke="var(--mkD)" stroke-width="3.5"/><circle class="core" cx="16" cy="16" r="6.5" fill="var(--mkD)"/></svg></span></h1>
 <div class="a-side">
 <p class="big">Most of us are guessing. Three numbers turn the guess into a date.</p>
 <a class="btn" href="mailto:someday@somedayretire.com?subject=Someday%20beta">Ask to join the beta</a>
 </div>
 </div>
-<details class="est"><summary><span>An estimate, not advice.</span> <u>What that means</u></summary>
-<p>The date above is for a made-up person: age 40, $160,000 in super, $95,000 salary. Someday works out an estimate from what you tell it and a set of assumptions, like investment returns, fees and inflation. The app shows each assumption and lets you change it. Amounts are in today's dollars. It isn't financial advice and it doesn't take your whole situation into account. Consider getting advice from a licensed financial adviser before you make a decision about your super.</p></details>
+<details class="est"><summary><span>An example date. An estimate, not advice.</span> <u>What that means</u></summary>
+<p>The date above is for a made-up person: age 57, $320,000 in super, $90,000 salary. It counts the Age Pension from 67, for someone single who owns their home. Someday works out an estimate from what you tell it and a set of assumptions, like investment returns, fees and inflation. The app shows each assumption and lets you change it. Amounts are in today's dollars. It isn't financial advice and it doesn't take your whole situation into account. Consider getting advice from a licensed financial adviser before you make a decision about your super.</p></details>
 </section>
 <section class="a-look">
 <div class="a-look-copy">
 <h2>A date you can move.</h2>
-<p class="big">The example lives on $1,140 a week, in today's dollars. Change the weekly amount and the date moves with it: a little less brings it closer, a little more pushes it out.</p>
+<p class="big">The example lives on $1,090 a week, in today's dollars. Change the weekly amount and the date moves with it: a little less brings it closer, a little more pushes it out.</p>
 </div>
-<div class="ph cut light" style="--z:.86;--h:600px" role="img" aria-label="The app's Home screen for the example: you could retire in April 2047, age 60, $1,140 a week"><div class="scr"><div class="navt">Someday</div><div class="lbl">You could retire in</div>
-<div class="date"><span>April</span><span>2047</span></div>
-<div class="age">Age 60 · $1,140 a week</div>
+<div class="ph cut light" style="--z:.86;--h:600px" role="img" aria-label="The app's Home screen for the example: you could retire in October 2033, age 63, $1,090 a week"><div class="scr"><div class="navt">Someday</div><div class="lbl">You could retire in</div>
+<div class="date"><span>October</span><span>2033</span></div>
+<div class="age">Age 63 · $1,090 a week</div>
 <div class="ctx">80% of your take-home today</div><div class="hc">
 <div class="hl">What if I lived on</div>
-<div class="amt">$1,140 a week <svg width="11" height="18" viewBox="0 0 11 18" aria-hidden="true"><path d="M2 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="sl"><span>$500</span><div class="track"><i style="width:42.7%"></i><b style="left:42.7%"></b></div><span>$2,000</span></div>
+<div class="amt">$1,090 a week <svg width="11" height="18" viewBox="0 0 11 18" aria-hidden="true"><path d="M2 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sl"><span>$500</span><div class="track"><i style="width:39.3%"></i><b style="left:39.3%"></b></div><span>$2,000</span></div>
 <div class="hint">Move the slider to see how the weekly amount changes your date.</div>
 </div><div class="card"><div class="h">Sharpen your date</div><p>Swap six guesses about you for your own details.</p>
 <svg viewBox="0 0 342 132" width="100%" aria-hidden="true" style="display:block"><path d="M16 118 C 140 118, 110 60, 200 60 C 290 60, 262 20, 318 20" fill="none" stroke="var(--pathDots)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 12"/><circle cx="318" cy="20" r="15" fill="none" stroke="var(--accentStrong)" stroke-width="2.5"/><circle cx="318" cy="20" r="7" fill="var(--accentStrong)"/><circle cx="16" cy="118" r="8" fill="var(--textPrimary)"/></svg></div></div></div>
